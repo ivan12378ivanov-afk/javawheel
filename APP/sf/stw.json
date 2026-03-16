@@ -1,0 +1,9 @@
+{
+  "projectId": "43845637-c7b8-41bb-a6f9-3d99adc2b133",
+  "createdAt": 1772996474270,
+  "version": "1.0",
+  "startupCommands": [
+    "mvn -q -DskipTests package; mvn spring-boot:run"
+  ],
+  "templateId": "any"
+}

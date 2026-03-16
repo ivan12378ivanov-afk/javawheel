@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Корневой элемент Maven-проекта, описывает структуру и зависимости -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Родительский POM Spring Boot — автоматически управляет версиями зависимостей -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.6</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Идентификатор проекта: группа, имя артефакта, версия -->
+    <groupId>com.example</groupId>
+    <artifactId>fortune-wheel</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <n>fortune-wheel</n>
+    <description>Wheel of Fortune site on Java</description>
+
+    <properties>
+        <!-- Версия Java для компиляции проекта -->
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring MVC + встроенный Tomcat: всё необходимое для запуска веб-сервера -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- DevTools: горячая перезагрузка приложения при изменении файлов во время разработки -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>   <!-- Только для среды выполнения, не попадает в финальный JAR -->
+            <optional>true</optional> <!-- Не транзитивная зависимость — не передаётся дочерним проектам -->
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Плагин Spring Boot: собирает исполняемый fat-JAR со всеми зависимостями внутри -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
